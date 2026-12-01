@@ -21,6 +21,13 @@
       "start": "2026-11-20T20:30:00+01:00",
       "time_known": true,
       "venue": "Gymnase Kléber, 68100 Mulhouse"
+    },
+    {
+      "id": "784424",
+      "season": "2026-2027",
+      "start": "2026-12-04T20:30:00+01:00",
+      "time_known": true,
+      "venue": "Salle Pierre ALBOUY, 68310 WITTELSHEIM"
     }
   ]
 }
