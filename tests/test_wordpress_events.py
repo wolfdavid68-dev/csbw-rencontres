@@ -245,6 +245,24 @@ class EventSyncTests(unittest.TestCase):
         self.sync(session)
         self.assertIn("4 septembre · 20h30", session.writes[0][2]["content"])
 
+    def test_page_saved_by_wordpress_is_still_recognized(self):
+        # WordPress drops the trailing ";" of inline styles when it saves the page.
+        generated = event_payload(self.match, 9, 2, ["pierre albouy"])["content"]
+        saved = generated.replace(';"', '"')
+        self.assertNotEqual(saved, generated)
+        self.assertTrue(is_generated_content(saved))
+        self.assertFalse(is_generated_content(saved.replace("Voir la fiche ICbad", "Fiche ICbad (bus à 9h)")))
+
+        old = self.match.start
+        self.match.start = datetime.fromisoformat("2026-09-06T18:00:00+02:00")
+        stale = event_payload(self.match, 9, 2, ["pierre albouy"])["content"].replace(';"', '"')
+        self.match.start = old
+        stored = {**self.synced_event({"all_day": False, "start_date": "2026-09-06", "start_time": "18:00:00"}),
+                  "content": stale}
+        session = Session([stored])
+        self.sync(session)
+        self.assertIn("4 septembre · 20h30", session.writes[0][2]["content"])
+
 
 if __name__ == "__main__":
     unittest.main()

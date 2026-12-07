@@ -26,6 +26,7 @@ ICBAD_LINK = re.compile(r"https?://icbad\.ffbad\.org/rencontre/(\d+)(?=[/\s\"'<>
 # Content written by this script: the fingerprint tells an untouched page (safe to rewrite) from a page
 # a volunteer edited (kept as is).
 GENERATED = re.compile(r'^<div data-csbw-auto="([0-9a-f]{12})">(.*)</div>$', re.S)
+STYLE_WITHOUT_END = re.compile(r'(style="[^"]*[^;"])"')
 # Content of the first versions of the script, rewritten in the new layout.
 LEGACY_CONTENT = re.compile(
     r"^<p><strong>Rencontre d’interclub</strong><br>[^<]*<br>📍 [^<]*</p>\s*"
@@ -140,7 +141,12 @@ def is_generated_content(content: str) -> bool:
     if LEGACY_CONTENT.match(content):
         return True
     found = GENERATED.match(content)
-    return bool(found and fingerprint(found.group(2)) == found.group(1))
+    if not found:
+        return False
+    body = found.group(2)
+    # WordPress drops the trailing ";" of inline styles when it saves the page: put it back before comparing.
+    saved_by_wordpress = STYLE_WITHOUT_END.sub(r'\1;"', body)
+    return found.group(1) in (fingerprint(body), fingerprint(saved_by_wordpress))
 
 
 def event_content_html(match: Match, home_venue_patterns: list[str]) -> str:
