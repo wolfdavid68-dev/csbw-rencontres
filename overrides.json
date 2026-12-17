@@ -35,6 +35,20 @@
       "start": "2026-12-17T20:30:00+01:00",
       "time_known": true,
       "venue": "Salle polyvalente, 68890 MEYENHEIM"
+    },
+    {
+      "id": "784428",
+      "season": "2026-2027",
+      "start": "2026-12-17T20:30:00+01:00",
+      "time_known": true,
+      "venue": "Centre Sportif du Florival, 68500 GUEBWILLER"
+    },
+    {
+      "id": "784146",
+      "season": "2026-2027",
+      "start": "2026-12-18T20:30:00+01:00",
+      "time_known": true,
+      "venue": "SPORTENUM - Saint-Louis, 68303 SAINT-LOUIS"
     }
   ]
 }
